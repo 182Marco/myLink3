@@ -1,0 +1,130 @@
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.projects > .heading {
+  margin-bottom: 8px;
+}
+
+.accordion {
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: rgba(16, 29, 41, 0.55);
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  border-radius: 16px;
+}
+
+.accordion__trigger span {
+  flex: 1;
+}
+
+.accordion__icon {
+  width: 22px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.accordion__chevron {
+  color: var(--text-secondary);
+  transition: transform 300ms ease;
+}
+
+.accordion[data-open='true'] .accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.accordion__trigger:hover .accordion__chevron {
+  color: var(--accent);
+}
+
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* collapsed content is not focusable */
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s linear 300ms;
+}
+
+.accordion[data-open='true'] .accordion__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s;
+}
+
+.accordion__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+.projects__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* decorative diagonal streaks next to the section title */
+.stripes {
+  flex-shrink: 0;
+  width: 84px;
+  height: 52px;
+  margin-bottom: 4px;
+  transform: skewX(-32deg);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 5px,
+    transparent 5px 16px
+  );
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+  opacity: 0.7;
+}
+
+@media (max-width: 560px) {
+  .stripes {
+    width: 52px;
+    height: 36px;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.eyebrow__dash {
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 220, 203, 0.6);
+}
+
+.projects__head .heading {
+  max-width: 13em;
+}
+
+.projects > .block {
+  display: block;
+}

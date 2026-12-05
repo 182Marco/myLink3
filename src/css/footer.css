@@ -1,0 +1,115 @@
+footer {
+  position: relative;
+  margin-top: clamp(40px, 7vw, 80px);
+  padding-bottom: 33px;
+}
+
+.footer__bar {
+  position: relative;
+}
+
+/* The whole image is the link; texts/button are overlaid and scale with it
+   (container query units, 1cqw = 1% of the image width). */
+.footer__mail {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 1650 / 160;
+  margin-bottom: clamp(20px, 4vw, 36px);
+  border-radius: 1.6cqw;
+  transition:
+    filter 300ms ease,
+    transform 220ms ease;
+}
+
+.footer__mail:hover,
+.footer__mail:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.footer__mailImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer__mailTitle,
+.footer__mailSub,
+.footer__mailBtn {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.footer__mailTitle {
+  left: 13.2%;
+  top: 44%;
+  transform: translateY(-50%);
+  font-size: 1.95cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.footer__mailSub {
+  left: 13.2%;
+  top: 65.5%;
+  transform: translateY(-50%);
+  font-size: 1.32cqw;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.footer__mailBtn {
+  right: 2.15%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9cqw;
+  width: 14.1%;
+  height: 42%;
+  border-radius: 999px;
+  background: #2ff0dc;
+  box-shadow: 0 0 2.4cqw rgba(47, 240, 220, 0.35);
+  font-size: 1.32cqw;
+  font-weight: 600;
+  color: #06151c;
+}
+
+.footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+}
+
+.social {
+  font-size: 20px;
+  color: var(--text-secondary);
+  transition: color 220ms ease;
+}
+
+.social:hover {
+  color: var(--accent);
+}
+
+.footer__copy {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.footer__heart {
+  font-size: 0.85em;
+  color: var(--accent);
+}
