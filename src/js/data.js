@@ -207,7 +207,7 @@ const accordions = [
         showsPlayer: 'foodsy', // highlighted while this video plays
         liveDescription: 'Public live app, shown in the video: try it online',
         img: 'img/icon-foodsy.svg',
-        link: null, // TODO: published Foodsy URL
+        link: 'https://foodsy.37-27-199-103.sslip.io',
         isVisible: true,
       },
       {
@@ -216,7 +216,7 @@ const accordions = [
         showsPlayer: ['about', 'netflixscout'], // highlighted while these videos play
         liveDescription: 'Public live app, shown in the video: try it online',
         img: 'img/icon-netflix.svg',
-        link: 'https://netfli-x-marco-milza.netlify.app/',
+        link: 'https://182marco.github.io/marco-m-netflix/',
         isVisible: true,
       },
       {
@@ -225,7 +225,7 @@ const accordions = [
         showsPlayer: 'gallery3d', // highlighted while this video plays
         liveDescription: 'Public live app, shown in the video: try it online',
         img: 'img/icon-3dgallery.svg',
-        link: 'https://3dgallerythreefiber.netlify.app/',
+        link: 'https://182marco.github.io/3D-React-Fiber-Gallery/#/slideshow',
         isVisible: true,
       },
     ],
@@ -308,6 +308,12 @@ const accordions = [
         title: '3d-gallery',
         description: 'Interactive 3D gallery',
         link: 'https://github.com/182Marco/3D-React-Fiber-Gallery',
+        isVisible: true,
+      },
+      {
+        title: 'myLink3',
+        description: 'This landing page, data-driven static site',
+        link: 'https://github.com/182Marco/myLink3',
         isVisible: true,
       },
       // Existing links kept, hidden in the new design.
