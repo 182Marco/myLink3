@@ -74,11 +74,11 @@ const players = {
     poster: 'img/IoPcDietro.avif',
     label: 'Presentation of my AI portfolio project',
   },
-  delivboo: {
-    src: 'video/delivboo.mp4',
-    poster: 'img/cover-delivboo.avif',
-    cover: 'img/cover-delivboo.avif', // image with its own play button
-    label: 'DelivBoo presentation',
+  foodsy: {
+    src: 'video/foodsy.mp4',
+    poster: 'img/cover-foodsy.avif',
+    cover: 'img/cover-foodsy.avif', // image with its own play button
+    label: 'Foodsy presentation',
   },
   netflixscout: {
     src: 'video/netflixscout.mp4',
@@ -94,7 +94,7 @@ const players = {
 
 // Automatic sequence: order of the player ids. On `ended` the page scrolls to
 // the next player and plays it. After the last one, automations stop.
-const sequence = ['intro', 'about', 'delivboo', 'netflixscout', 'gallery3d'];
+const sequence = ['intro', 'about', 'foodsy', 'netflixscout', 'gallery3d'];
 
 // UI labels (kept in data so that no text lives in the components).
 const ui = {
@@ -175,9 +175,9 @@ const accordions = [
     card: 'cover',
     list: [
       {
-        title: 'DelivBoo – Food Delivery',
-        player: 'delivboo',
-        img: 'img/cover-delivboo.avif',
+        title: 'Foodsy – Food Delivery',
+        player: 'foodsy',
+        img: 'img/cover-foodsy.avif',
         isVisible: true,
       },
       {
@@ -202,12 +202,12 @@ const accordions = [
     card: 'app',
     list: [
       {
-        title: 'DelivBoo',
+        title: 'Foodsy',
         description: 'Food Delivery Platform',
-        showsPlayer: 'delivboo', // highlighted while this video plays
+        showsPlayer: 'foodsy', // highlighted while this video plays
         liveDescription: 'Public live app, shown in the video: try it online',
-        img: 'img/icon-delivboo.svg',
-        link: null, // TODO: published DelivBoo URL
+        img: 'img/icon-foodsy.svg',
+        link: null, // TODO: published Foodsy URL
         isVisible: true,
       },
       {
@@ -299,7 +299,7 @@ const accordions = [
         isVisible: true,
       },
       {
-        title: 'deliveboo',
+        title: 'foodsy',
         description: 'Food delivery full stack application',
         link: 'https://github.com/182Marco/deliveBoo',
         isVisible: true,
