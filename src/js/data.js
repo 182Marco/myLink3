@@ -160,6 +160,9 @@ const projectsIntro = {
  *    - isOnYouTube: true => `link` is a youtube /embed/ url: modal on
  *      viewports >= 768px, new tab otherwise
  *    - otherwise `link` opens in a new tab; `link: null` => placeholder
+ *      `link` is a string OR an array of strings: the first is the default,
+ *      the others are progressive fallbacks used when the previous one is
+ *      unreachable (see js/links.js)
  *    - showsPlayer: id (or array of ids) in `players` => while one of those
  *      videos plays the card is
  *      highlighted and `liveDescription` replaces `description`
@@ -216,7 +219,10 @@ const accordions = [
         showsPlayer: ['about', 'netflixscout'], // highlighted while these videos play
         liveDescription: 'Public live app, shown in the video: try it online',
         img: 'img/icon-netflix.svg',
-        link: 'https://182marco.github.io/marco-m-netflix/',
+        link: [
+          'https://netflixscout.site/', // default (custom domain, may expire)
+          'https://182marco.github.io/marco-m-netflix/', // fallback
+        ],
         isVisible: true,
       },
       {

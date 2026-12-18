@@ -20,7 +20,10 @@ const contactsIn = place =>
   visibleContacts.filter(c => c.places.includes(place));
 
 const visibleAccordions = accordions
-  .map(obj => ({ ...obj, list: obj.list.filter(e => e.isVisible) }))
+  .map(obj => ({
+    ...obj,
+    list: obj.list.filter(e => e.isVisible).map(normalizeLink),
+  }))
   .filter(obj => obj.list.length > 0);
 
 document.querySelector('header').innerHTML = HeaderComponent(
@@ -38,4 +41,5 @@ document.querySelector('footer').innerHTML = FooterComponent(
 );
 
 initAccordions();
+initLinkFallbacks();
 initMedia(); // last: starts the automatic sequence
