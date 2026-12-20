@@ -1,8 +1,3 @@
-12345
-dcvvv
-hbbvv
-hhghh
-
 # myLink3
 
 A personalized, **fully data-driven Linktree** for **Marco Milza**, front-end
