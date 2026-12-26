@@ -1,7 +1,3 @@
-12345
-67890
-123
-
 # myLink3
 
 A personalized, **fully data-driven Linktree** for **Marco Milza**, front-end
