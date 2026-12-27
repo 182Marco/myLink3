@@ -79,6 +79,8 @@ Scripts are plain globals, loaded in this order (see `src/index.html`):
   `foodsy.mp4`).
 - `sequence[]`: ordered player ids of the automatic sequence.
 - `hero`, `projectsIntro`, `footer`, `ui` (labels): page texts.
+- `hero.demo`: spotlight link under the hero video (`badge`, `title`, `accent`,
+  `description`, `button`, `img`, `link`, `isVisible`).
 - `pageBackground`: AVIF image (`img/Onde-futuristiche-al-neon.avif`) fixed
   behind the whole page, injected as the `--bg-image` CSS variable.
 - `accordions[]`: `id`, `title`, `icon`, `layout` (`grid`|`scroller`), `card`
