@@ -8,5 +8,8 @@ const HeroComponent = h => `
         ${h.techStack.map(TechIconComponent).join('')}
       </ul>
     </div>
-    <div class="hero__media">${PlayerComponent(h.player, players[h.player])}</div>
+    <div class="hero__media">
+      ${PlayerComponent(h.player, players[h.player])}
+      ${h.demo?.isVisible ? DemoComponent(h.demo) : ''}
+    </div>
   </section>`;

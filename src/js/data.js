@@ -114,6 +114,18 @@ const hero = {
   description:
     "I build agentic chatbots and AI-powered solutions that unlock your company's knowledge, automate workflows and deliver measurable ROI.",
   player: 'intro',
+  // Spotlight link right under the hero video. `isVisible: false` hides it.
+  demo: {
+    badge: 'Live demo',
+    title: 'Try my AI bot.',
+    accent: 'See the value.',
+    description:
+      'Smartly modelled on the business cases that maximize company value.',
+    button: 'Test it on Foodsy',
+    img: 'img/icon-foodsy.svg',
+    link: 'https://foodsy.37-27-199-103.sslip.io',
+    isVisible: true,
+  },
   techStack: [
     { name: 'Python', icon: 'fa-brands fa-python', color: '#ffd43b' },
     { name: 'React', icon: 'fa-brands fa-react', color: '#61dafb' },
