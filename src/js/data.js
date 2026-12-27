@@ -74,10 +74,10 @@ const players = {
     cover: 'img/cover-foodsy.avif', // image with its own play button
     label: 'Foodsy presentation',
   },
-  netflixscout: {
-    src: 'video/netflixscout.mp4',
-    poster: 'img/cover-netflixscout.avif',
-    label: 'NetflixScout presentation',
+  marcoflix: {
+    src: 'video/marcoflix.mp4',
+    poster: 'img/cover-marcoflix.avif',
+    label: 'MarcoFlix presentation',
   },
   gallery3d: {
     src: 'video/3dgallery.mp4',
@@ -88,7 +88,7 @@ const players = {
 
 // Automatic sequence: order of the player ids. On `ended` the page scrolls to
 // the next player and plays it. After the last one, automations stop.
-const sequence = ['intro', 'foodsy', 'netflixscout', 'gallery3d'];
+const sequence = ['intro', 'foodsy', 'marcoflix', 'gallery3d'];
 
 // UI labels (kept in data so that no text lives in the components).
 const ui = {
@@ -169,9 +169,9 @@ const accordions = [
         isVisible: true,
       },
       {
-        title: 'NetflixScout',
-        player: 'netflixscout',
-        img: 'img/cover-netflixscout.avif',
+        title: 'MarcoFlix',
+        player: 'marcoflix',
+        img: 'img/cover-marcoflix.avif',
         isVisible: true,
       },
       {
@@ -199,11 +199,11 @@ const accordions = [
         isVisible: true,
       },
       {
-        title: 'NetflixScout',
+        title: 'MarcoFlix',
         description: 'Movie Explorer with AI',
-        showsPlayer: 'netflixscout', // highlighted while this video plays
+        showsPlayer: 'marcoflix', // highlighted while this video plays
         liveDescription: 'Public live app, shown in the video: try it online',
-        img: 'img/icon-netflix.svg',
+        img: 'img/icon-marcoflix.svg',
         link: [
           'https://netflixscout.site/', // default (custom domain, may expire)
           'https://182marco.github.io/marco-m-netflix/', // fallback
@@ -284,8 +284,8 @@ const accordions = [
         isVisible: true,
       },
       {
-        title: 'marco-m-netflix',
-        description: 'Netflix clone with modern stack',
+        title: 'marco-m-marcoflix',
+        description: 'MarcoFlix clone with modern stack',
         link: 'https://github.com/182Marco/marco-m-netflix',
         isVisible: true,
       },
@@ -317,7 +317,7 @@ const accordions = [
         isVisible: false,
       },
       {
-        title: 'Netflix Replica: Source Code on CodeSandbox',
+        title: 'MarcoFlix Replica: Source Code on CodeSandbox',
         description: 'Vue.js',
         icon: 'fa-brands fa-vuejs',
         color: '#42b883',

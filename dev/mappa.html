@@ -314,7 +314,7 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
             F('media.js', 'Tutto ciò che riguarda i video.', [
               'Registro dei lettori: sa quali video ci sono e il loro stato (`idle`, `playing`, `paused`, `ended`, `error`).',
               'Un solo video alla volta: se ne parte uno, gli altri vanno in pausa.',
-              'Sequenza automatica (intro → foodsy → netflixscout → gallery3d): quando un video finisce (evento vero `ended`) apre l\'accordion giusto, scorre fino al video successivo, aspetta che sia visibile e lo avvia.',
+              'Sequenza automatica (intro → foodsy → marcoflix → gallery3d): quando un video finisce (evento vero `ended`) apre l\'accordion giusto, scorre fino al video successivo, aspetta che sia visibile e lo avvia.',
               'La sequenza si ferma per sempre se l\'utente tocca/scorre/preme un tasto, mette in pausa, cerca nel video, se `play()` viene rifiutato, se c\'è un errore o se si apre un modal.',
               'Gestisce il modal YouTube (da 768px in su; sotto si apre una nuova scheda) e il visualizzatore della foto.',
               'Mai timer per "indovinare" quando finisce un video: si usa solo l\'evento reale.',
@@ -354,14 +354,14 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
             F('Onde-futuristiche-al-neon.avif', 'Sfondo fisso di tutta la pagina.', ['Il percorso è in `pageBackground`; `main.js` lo mette nella variabile CSS `--bg-image`.'], '', ['src/js/main.js']),
             F('btnMail.avif', 'Immagine del banner "Get in touch" nel footer.', [], '', ['src/js/components/FooterComponent.js']),
             F('cover-foodsy.avif', 'Copertina del progetto Foodsy (anche poster/pulsante play del video).', [], '', ['src/js/data.js']),
-            F('cover-netflixscout.avif', 'Copertina del progetto NetflixScout.', [], '', ['src/js/data.js']),
+            F('cover-marcoflix.avif', 'Copertina del progetto MarcoFlix.', [], '', ['src/js/data.js']),
             F('cover-3dgallery.avif', 'Copertina del progetto 3D Gallery.', [], '', ['src/js/data.js']),
             F('icon-foodsy.svg', 'Icona della card app Foodsy.', [], '', ['src/js/components/RepoCardComponent.js']),
-            F('icon-netflix.svg', 'Icona della card app NetflixScout.', [], '', ['src/js/components/RepoCardComponent.js']),
+            F('icon-marcoflix.svg', 'Icona della card app MarcoFlix.', [], '', ['src/js/components/RepoCardComponent.js']),
             F('icon-3dgallery.svg', 'Icona della card app 3D Gallery.', [], '', ['src/js/components/RepoCardComponent.js']),
             F('typescript.svg', 'Icona TypeScript nella fila delle tecnologie.', [], '', ['src/js/components/TechIconComponent.js']),
           ]),
-          D('video', 'I video locali. (Non esiste ancora.)', ['I dati puntano già a `video/intro.mp4`, `foodsy.mp4`, `netflixscout.mp4`, `3dgallery.mp4`, ma i file vanno ancora aggiunti.', 'Finché mancano, il lettore mostra "Video not available yet" oppure puoi usare la simulazione.'], [], { badge: 'da aggiungere', ghost: true }),
+          D('video', 'I video locali. (Non esiste ancora.)', ['I dati puntano già a `video/intro.mp4`, `foodsy.mp4`, `marcoflix.mp4`, `3dgallery.mp4`, ma i file vanno ancora aggiunti.', 'Finché mancano, il lettore mostra "Video not available yet" oppure puoi usare la simulazione.'], [], { badge: 'da aggiungere', ghost: true }),
         ]),
         D('dist', 'La versione da pubblicare (generata, non nel repository).', ['Creata da `build.sh`: è una copia di `src/`, senza file nascosti.', 'Non si modifica mai a mano: verrebbe cancellata al prossimo build.', 'È la cartella da mettere online.'], [], { badge: 'generata', ghost: true }),
         F('.gitignore', 'Dice a Git cosa ignorare.', ['Ignora `dist/` (si rigenera), `.DS_Store` (file di macOS), `*.log` e `*.tmp`.'], 'dist/\n.DS_Store|||Questi file non finiscono mai nei commit.', ['build.sh']),
@@ -426,7 +426,7 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
         ['Parte main.js', 'Legge <code>?data</code>, tiene solo contatti e card visibili e chiama i componenti.'],
         ['La pagina appare', 'L\'HTML generato finisce in header/main/footer; il CSS lo veste.'],
         ['Si attivano i comportamenti', '<code>initAccordions()</code> rende cliccabili le sezioni; <code>initMedia()</code> prepara i lettori.'],
-        ['Parte la sequenza video', 'intro → foodsy → netflixscout → gallery3d, a ogni <code>ended</code>. Si ferma se interagisci.'],
+        ['Parte la sequenza video', 'intro → foodsy → marcoflix → gallery3d, a ogni <code>ended</code>. Si ferma se interagisci.'],
       ];
 
       /* =====================================================================

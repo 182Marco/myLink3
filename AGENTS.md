@@ -91,7 +91,7 @@ Scripts are plain globals, loaded in this order (see `src/index.html`):
 
 ## Video sequence (`media.js`)
 
-intro → foodsy → netflixscout → gallery3d, driven only by the real `ended`
+intro → foodsy → marcoflix → gallery3d, driven only by the real `ended`
 event. On `ended`:
 open the target accordion, smooth-scroll to the next player's
 `[data-scroll-anchor]`, wait (IntersectionObserver) until visible, `play()`.
