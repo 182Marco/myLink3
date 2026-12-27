@@ -32,7 +32,6 @@ document.querySelector('header').innerHTML = HeaderComponent(
 );
 document.querySelector('main').innerHTML =
   HeroComponent(hero) +
-  AboutComponent(about) +
   ProjectsComponent(projectsIntro, visibleAccordions);
 document.querySelector('footer').innerHTML = FooterComponent(
   footer,

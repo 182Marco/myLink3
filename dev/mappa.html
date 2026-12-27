@@ -286,7 +286,6 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
             F('mainContainers.css', 'Il corpo della pagina e il suo sfondo.', ['Colore, font e dimensione base del `body`.', 'Mette l\'immagine di sfondo fissa dietro a tutto (usa la variabile `--bg-image` impostata da `main.js`).', 'Limita e centra la larghezza del contenuto.'], '', ['src/js/main.js']),
             F('header.css', 'L\'intestazione in alto.', ['Avatar tondo (la tua foto), nome, ruolo e i "chip" con i contatti.'], '', ['src/js/components/HeaderComponent.js']),
             F('hero.css', 'La sezione di apertura.', ['Due colonne: a sinistra badge, titolo, descrizione e icone delle tecnologie; a destra il video.', 'Su schermo stretto le colonne si impilano.'], '', ['src/js/components/HeroComponent.js']),
-            F('about.css', 'La scheda "About".', ['Una scheda larga: video a sinistra (circa il 41%), testo a destra, con un leggero bagliore turchese.'], '', ['src/js/components/AboutComponent.js']),
             F('player.css', 'Il lettore video.', ['Riquadro 16:9 con bordo e ombra.', 'Pulsante play centrale, messaggio d\'errore "Video not available yet".', 'Cambia aspetto in base a `data-state` (idle, playing, paused, ended, error).'], '', ['src/js/components/PlayerComponent.js', 'src/js/media.js']),
             F('accordion.css', 'La sezione progetti e l\'effetto apri/chiudi.', ['Disposizione verticale delle sezioni dentro "My Projects".', 'L\'animazione dell\'accordion è solo CSS: anima `grid-template-rows` da 0fr a 1fr leggendo `data-open`.'], '.accordion[data-open="true"] { … apre … }|||JavaScript cambia solo l\'attributo data-open; il movimento lo fa il CSS.', ['src/js/components/accordion/AccordionBehavior.js']),
             F('cards.css', 'Le card.', ['Griglia (3 colonne) o scroller orizzontale.', 'Card "cover" (immagine, con o senza didascalia) e card "app" (icona, titolo, freccia).', 'Effetto "live" quando un video che presenta quella app è in riproduzione.'], '', ['src/js/components/CoverCardComponent.js', 'src/js/components/RepoCardComponent.js']),
@@ -299,7 +298,7 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
               '`myData`: nome, ruolo, foto, contatti (`isAlwaysVisible: false` = solo con `?data`). Ha anche metodi come `fullName()`.',
               '`players`: i video (`src`, `poster`, `label`). `sequence`: in che ordine partono da soli.',
               '`ui`: tutte le etichette di testo (così nei componenti non ci sono parole scritte a mano).',
-              '`hero`, `about`, `projectsIntro`, `footer`: i testi delle sezioni.',
+              '`hero`, `projectsIntro`, `footer`: i testi delle sezioni.',
               '`accordions`: l\'elenco delle sezioni di progetti; ognuna ha `list[]` con le card.',
               '`pageBackground`: l\'immagine di sfondo.',
               'Flag che cambiano il comportamento: `isVisible`, `isOnYouTube`, `isAlwaysVisible`, `isOpen`, `isCollapsible`, `hasCaption`.',
@@ -315,17 +314,16 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
             F('media.js', 'Tutto ciò che riguarda i video.', [
               'Registro dei lettori: sa quali video ci sono e il loro stato (`idle`, `playing`, `paused`, `ended`, `error`).',
               'Un solo video alla volta: se ne parte uno, gli altri vanno in pausa.',
-              'Sequenza automatica (intro → about → foodsy → netflixscout → gallery3d): quando un video finisce (evento vero `ended`) apre l\'accordion giusto, scorre fino al video successivo, aspetta che sia visibile e lo avvia.',
+              'Sequenza automatica (intro → foodsy → netflixscout → gallery3d): quando un video finisce (evento vero `ended`) apre l\'accordion giusto, scorre fino al video successivo, aspetta che sia visibile e lo avvia.',
               'La sequenza si ferma per sempre se l\'utente tocca/scorre/preme un tasto, mette in pausa, cerca nel video, se `play()` viene rifiutato, se c\'è un errore o se si apre un modal.',
               'Gestisce il modal YouTube (da 768px in su; sotto si apre una nuova scheda) e il visualizzatore della foto.',
               'Mai timer per "indovinare" quando finisce un video: si usa solo l\'evento reale.',
-            ], '// il video "intro" finisce →\n// si apre la sezione che contiene "about",\n// la pagina scorre lì, e "about" parte da sola|||Se mentre scorre tu muovi la rotella, la sequenza si ferma e non riparte.', ['src/js/data.js', 'src/js/components/PlayerComponent.js', 'dev/simulation-shim.js']),
+            ], '// il video "intro" finisce →\n// si apre la sezione che contiene "foodsy",\n// la pagina scorre lì, e "foodsy" parte da sola|||Se mentre scorre tu muovi la rotella, la sequenza si ferma e non riparte.', ['src/js/data.js', 'src/js/components/PlayerComponent.js', 'dev/simulation-shim.js']),
             D('components', 'I "mattoncini": piccole funzioni che restituiscono HTML.', ['Un file per componente, nome che finisce con `Component`.', 'Sono funzioni pure: ricevono dati, restituiscono una stringa HTML. Non leggono la pagina e non hanno effetti collaterali.', 'Si compongono tra loro come mattoncini (Projects usa Accordion, che usa CardList, che usa le card).'], [
               F('HeaderComponent.js', 'Intestazione: avatar, nome, ruolo, chip.', ['Riceve `myData` e i contatti da mostrare nell\'header.', 'L\'avatar è un pulsante che apre la foto grande.', 'Il nome arriva da `fullName()`: non è scritto qui.'], 'HeaderComponent(myData, contatti)\n→ <button class="avatar">…</button>\n   <p class="header__name">Marco Milza</p>', ['src/js/components/ChipComponent.js']),
               F('ChipComponent.js', 'Un singolo "chip" di contatto (icona + testo, link).', ['Usato nell\'header per il telefono quando c\'è `?data`.'], '', ['src/js/components/HeaderComponent.js']),
               F('HeroComponent.js', 'La sezione di apertura.', ['Badge, titolo (con la parte colorata `accent`), descrizione, icone tecnologie e il video `intro`.'], '', ['src/js/components/TechIconComponent.js', 'src/js/components/PlayerComponent.js']),
               F('TechIconComponent.js', 'Una icona di tecnologia.', ['Se nei dati c\'è `img` mostra l\'immagine, altrimenti un\'icona Font Awesome col suo colore.'], '{ name: \'TypeScript\', img: \'img/typescript.svg\' }|||Con img usa il file; senza, usa icon + color.', ['src/js/components/HeroComponent.js']),
-              F('AboutComponent.js', 'La scheda "About": video + testo.', [], '', ['src/js/components/PlayerComponent.js']),
               F('ProjectsComponent.js', 'La sezione "My Projects".', ['Titolo della sezione e poi una `AccordionComponent` per ogni sezione visibile.'], '', ['src/js/components/accordion/AccordionComponent.js']),
               F('HeadingComponent.js', 'Un titolo con trattino e parola colorata.', ['Mini-componente riusabile: `title` + `accent` in turchese.'], '', []),
               F('SectionLabelComponent.js', 'L\'etichetta sopra una sezione.', ['Trattino verde + titolo. Appare solo se la sezione ha `hasTitle: true`.'], '', ['src/js/components/accordion/AccordionComponent.js']),
@@ -352,7 +350,6 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
           D('img', 'Immagini e icone, indicate nei dati con il loro percorso.', ['Formato AVIF (leggero) o SVG. Nel codice non c\'è mai un nome di file: sta in `data.js`.'], [
             F('favicon.ico', 'L\'iconcina nella scheda del browser.', [], '', ['src/js/data.js']),
             F('io.avif', 'La tua foto: avatar e foto ingrandita.', [], '', ['src/js/components/HeaderComponent.js']),
-            F('IoPcDietro.avif', 'Anteprima del video "about".', [], '', ['src/js/data.js']),
             F('robot-poster.svg', 'Anteprima del video intro e immagine mostrata quando finisce.', [], '', ['src/js/data.js']),
             F('Onde-futuristiche-al-neon.avif', 'Sfondo fisso di tutta la pagina.', ['Il percorso è in `pageBackground`; `main.js` lo mette nella variabile CSS `--bg-image`.'], '', ['src/js/main.js']),
             F('btnMail.avif', 'Immagine del banner "Get in touch" nel footer.', [], '', ['src/js/components/FooterComponent.js']),
@@ -364,7 +361,7 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
             F('icon-3dgallery.svg', 'Icona della card app 3D Gallery.', [], '', ['src/js/components/RepoCardComponent.js']),
             F('typescript.svg', 'Icona TypeScript nella fila delle tecnologie.', [], '', ['src/js/components/TechIconComponent.js']),
           ]),
-          D('video', 'I video locali. (Non esiste ancora.)', ['I dati puntano già a `video/intro.mp4`, `ai-project.mp4`, `foodsy.mp4`, `netflixscout.mp4`, `3dgallery.mp4`, ma i file vanno ancora aggiunti.', 'Finché mancano, il lettore mostra "Video not available yet" oppure puoi usare la simulazione.'], [], { badge: 'da aggiungere', ghost: true }),
+          D('video', 'I video locali. (Non esiste ancora.)', ['I dati puntano già a `video/intro.mp4`, `foodsy.mp4`, `netflixscout.mp4`, `3dgallery.mp4`, ma i file vanno ancora aggiunti.', 'Finché mancano, il lettore mostra "Video not available yet" oppure puoi usare la simulazione.'], [], { badge: 'da aggiungere', ghost: true }),
         ]),
         D('dist', 'La versione da pubblicare (generata, non nel repository).', ['Creata da `build.sh`: è una copia di `src/`, senza file nascosti.', 'Non si modifica mai a mano: verrebbe cancellata al prossimo build.', 'È la cartella da mettere online.'], [], { badge: 'generata', ghost: true }),
         F('.gitignore', 'Dice a Git cosa ignorare.', ['Ignora `dist/` (si rigenera), `.DS_Store` (file di macOS), `*.log` e `*.tmp`.'], 'dist/\n.DS_Store|||Questi file non finiscono mai nei commit.', ['build.sh']),
@@ -429,7 +426,7 @@ sh dev/simulation.sh      # ricrea dev/simulation.html</pre>
         ['Parte main.js', 'Legge <code>?data</code>, tiene solo contatti e card visibili e chiama i componenti.'],
         ['La pagina appare', 'L\'HTML generato finisce in header/main/footer; il CSS lo veste.'],
         ['Si attivano i comportamenti', '<code>initAccordions()</code> rende cliccabili le sezioni; <code>initMedia()</code> prepara i lettori.'],
-        ['Parte la sequenza video', 'intro → about → foodsy → netflixscout → gallery3d, a ogni <code>ended</code>. Si ferma se interagisci.'],
+        ['Parte la sequenza video', 'intro → foodsy → netflixscout → gallery3d, a ogni <code>ended</code>. Si ferma se interagisci.'],
       ];
 
       /* =====================================================================

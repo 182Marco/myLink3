@@ -56,8 +56,7 @@ const myData = {
 };
 
 /*
- * Video players. Each one is referenced by id from a section (`hero.player`,
- * `about.player`) or from a card (`player` field). `src` files go in
+ * Video players. Each one is referenced by id from a section (`hero.player`) or from a card (`player` field). `src` files go in
  * `src/video/` (not provided yet). `endedPoster`: image shown instead of the
  * video once it ends. `cover`: image that already contains its play button
  * (replaces the default one; hidden once playback starts).
@@ -68,11 +67,6 @@ const players = {
     poster: 'img/robot-poster.svg',
     endedPoster: 'img/robot-poster.svg',
     label: 'Introduction: the business value of AI agents',
-  },
-  about: {
-    src: 'video/ai-project.mp4',
-    poster: 'img/IoPcDietro.avif',
-    label: 'Presentation of my AI portfolio project',
   },
   foodsy: {
     src: 'video/foodsy.mp4',
@@ -94,7 +88,7 @@ const players = {
 
 // Automatic sequence: order of the player ids. On `ended` the page scrolls to
 // the next player and plays it. After the last one, automations stop.
-const sequence = ['intro', 'about', 'foodsy', 'netflixscout', 'gallery3d'];
+const sequence = ['intro', 'foodsy', 'netflixscout', 'gallery3d'];
 
 // UI labels (kept in data so that no text lives in the components).
 const ui = {
@@ -130,15 +124,6 @@ const hero = {
     { name: 'Docker', icon: 'fa-brands fa-docker', color: '#2496ed' },
     { name: 'GitHub', icon: 'fa-brands fa-github', color: '#f5f7fa' },
   ],
-};
-
-const about = {
-  eyebrow: 'About My Work',
-  title: 'Turning AI into',
-  accent: 'real business value.',
-  description:
-    "I'm Marco Milza, an AI Engineer and Full Stack Developer with a strong background in modern web technologies and a deep passion for building intelligent, useful products.",
-  player: 'about',
 };
 
 const projectsIntro = {
@@ -216,7 +201,7 @@ const accordions = [
       {
         title: 'NetflixScout',
         description: 'Movie Explorer with AI',
-        showsPlayer: ['about', 'netflixscout'], // highlighted while these videos play
+        showsPlayer: 'netflixscout', // highlighted while this video plays
         liveDescription: 'Public live app, shown in the video: try it online',
         img: 'img/icon-netflix.svg',
         link: [
