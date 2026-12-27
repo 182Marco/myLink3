@@ -167,7 +167,13 @@ const playStep = async index => {
   };
   if (index === 0) return start();
   openAccordionOf(p.wrap);
-  (p.wrap.closest('[data-scroll-anchor]') ?? p.wrap).scrollIntoView({
+  // scroll to the section, unless the player would still be off screen
+  const section = p.wrap.closest('[data-scroll-anchor]') ?? p.wrap;
+  const fits =
+    p.wrap.getBoundingClientRect().bottom -
+      section.getBoundingClientRect().top <=
+    window.innerHeight;
+  (fits ? section : p.wrap).scrollIntoView({
     behavior: reducedMotion.matches ? 'auto' : 'smooth',
     block: 'start',
   });
