@@ -1,7 +1,7 @@
-const CoverCardComponent = (item, accordion) => {
+const CoverCardComponent = (item, accordion, index) => {
   const caption = accordion.hasCaption !== false;
   return `
-  <li class="card ${caption ? '' : 'card--poster'}">
+  <li class="card ${caption ? '' : 'card--poster'}" style="--i: ${index}">
     ${CardLinkComponent(
       item,
       `<div class="card__media">

@@ -107,10 +107,6 @@
 }
 
 @media (max-width: 900px) {
-  .cards--grid.cards--cover {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .cards--grid .card--featured {
     grid-column: 1 / -1;
   }
@@ -225,6 +221,33 @@
   .cards--grid.cards--cover,
   .cards--grid.cards--app {
     grid-template-columns: 1fr;
+  }
+}
+
+/* paired sections: same columns side by side; on small screens they alternate */
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .pair {
+    gap: 10px;
+  }
+
+  .pair > .block,
+  .pair .cards {
+    display: contents;
+  }
+
+  .pair .card {
+    order: var(--i);
+  }
+
+  /* extra space before the next video + link couple */
+  .pair .card--poster:not(:first-child) {
+    margin-top: 14px;
   }
 }
 

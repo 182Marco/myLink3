@@ -140,6 +140,8 @@ const projectsIntro = {
  *        'rows' layout, whose accordion title is `summary`)
  *  isCollapsible: false => plain row without accordion (default true)
  *  hasCaption: false => no text under the cover (default true)
+ *  pairsWithPrevious: true => on small screens the cards alternate with the
+ *    previous section's ones (card 1, its card 1, card 2, ...)
  *  list[] item:
  *    - player: id in `players` => plays inline in the card
  *    - isOnYouTube: true => `link` is a youtube /embed/ url: modal on
@@ -188,6 +190,9 @@ const accordions = [
     isCollapsible: false,
     layout: 'grid',
     card: 'app',
+    // on small screens each card sits right under the card of the previous
+    // section with the same position: keep the two lists in the same order
+    pairsWithPrevious: true,
     list: [
       {
         title: 'MarcoFlix',

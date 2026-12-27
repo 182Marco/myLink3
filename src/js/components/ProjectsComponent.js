@@ -1,3 +1,11 @@
+// Sections flagged `pairsWithPrevious` share a wrapper with the one before.
+const groupPairs = list =>
+  list.reduce((groups, a) => {
+    if (a.pairsWithPrevious && groups.length) groups.at(-1).push(a);
+    else groups.push([a]);
+    return groups;
+  }, []);
+
 const ProjectsComponent = (intro, list) => `
   <section class="projects" data-scroll-anchor>
     <div class="projects__head">
@@ -7,5 +15,10 @@ const ProjectsComponent = (intro, list) => `
       </div>
       <span class="stripes" aria-hidden="true"></span>
     </div>
-    ${list.map(AccordionComponent).join('')}
+    ${groupPairs(list)
+      .map(group => {
+        const html = group.map(AccordionComponent).join('');
+        return group.length > 1 ? `<div class="pair">${html}</div>` : html;
+      })
+      .join('')}
   </section>`;
