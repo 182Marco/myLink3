@@ -163,15 +163,15 @@ const accordions = [
     card: 'cover',
     list: [
       {
-        title: 'Foodsy – Food Delivery',
-        player: 'foodsy',
-        img: 'img/cover-foodsy.avif',
-        isVisible: true,
-      },
-      {
         title: 'MarcoFlix',
         player: 'marcoflix',
         img: 'img/cover-marcoflix.avif',
+        isVisible: true,
+      },
+      {
+        title: 'Foodsy – Food Delivery',
+        player: 'foodsy',
+        img: 'img/cover-foodsy.avif',
         isVisible: true,
       },
       {
@@ -190,15 +190,6 @@ const accordions = [
     card: 'app',
     list: [
       {
-        title: 'Foodsy',
-        description: 'Food Delivery Platform',
-        showsPlayer: 'foodsy', // highlighted while this video plays
-        liveDescription: 'Public live app, shown in the video: try it online',
-        img: 'img/icon-foodsy.svg',
-        link: 'https://foodsy.37-27-199-103.sslip.io',
-        isVisible: true,
-      },
-      {
         title: 'MarcoFlix',
         description: 'Movie Explorer with AI',
         showsPlayer: 'marcoflix', // highlighted while this video plays
@@ -208,6 +199,15 @@ const accordions = [
           'https://netflixscout.site/', // default (custom domain, may expire)
           'https://182marco.github.io/marco-m-netflix/', // fallback
         ],
+        isVisible: true,
+      },
+      {
+        title: 'Foodsy',
+        description: 'Food Delivery Platform',
+        showsPlayer: 'foodsy', // highlighted while this video plays
+        liveDescription: 'Public live app, shown in the video: try it online',
+        img: 'img/icon-foodsy.svg',
+        link: 'https://foodsy.37-27-199-103.sslip.io',
         isVisible: true,
       },
       {
