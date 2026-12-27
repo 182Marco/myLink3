@@ -44,7 +44,7 @@ const initModal = () => {
     if (!link || !desktopQuery.matches || ev.metaKey || ev.ctrlKey) return;
     ev.preventDefault(); // below 768px the link opens in a new tab instead
     openVideoModal(
-      link.href,
+      link.dataset.modal,
       link.dataset.title ?? link.querySelector('.card__title')?.textContent ?? ''
     );
   });

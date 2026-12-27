@@ -87,7 +87,7 @@ Scripts are plain globals, loaded in this order (see `src/index.html`):
   `players[id].cover`: image with its own play button (replaces the default).
 - `list[]` item: `title`, `description`, `img`, `isVisible`, and
   one of: `player` (inline video), `isOnYouTube` + `link` (`/embed/` URL: modal
-  ≥768px, new tab below), plain `link`, or `link: null` (placeholder, not clickable). Repo cards use `icon` + `color` instead of `img`.
+  ≥768px, watch page in a new tab below), plain `link`, or `link: null` (placeholder, not clickable). Repo cards use `icon` + `color` instead of `img`.
 
 ## Video sequence (`media.js`)
 

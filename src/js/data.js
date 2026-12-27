@@ -158,7 +158,7 @@ const projectsIntro = {
  *  list[] item:
  *    - player: id in `players` => plays inline in the card
  *    - isOnYouTube: true => `link` is a youtube /embed/ url: modal on
- *      viewports >= 768px, new tab otherwise
+ *      viewports >= 768px, otherwise the matching watch page in a new tab
  *    - otherwise `link` opens in a new tab; `link: null` => placeholder
  *      `link` is a string OR an array of strings: the first is the default,
  *      the others are progressive fallbacks used when the previous one is
